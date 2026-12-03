@@ -12,9 +12,9 @@ SurvDeepFIT is an R package for fitting stable deep survival models and performi
 
 Code used to reproduce the paper's results is available in the `paper/` subfolder.
 
-[paper/scripts/numerical_experiments](paper/scripts/numerical_experiments/README.md) contains the code used to run the numerical experiments and generate figures and tables displaying the results.
+[paper/scripts/numerical_experiments](paper/scripts/numerical_experiments/) contains the code used to run the numerical experiments and generate figures and tables displaying the results.
 
-[paper/scripts/real_application](paper/scripts/real_application/README.md) contains the code used to preprocess the METABRIC data, run feature selection and survival prediction, and generate figures and tables displaying the results.
+[paper/scripts/real_application](paper/scripts/real_application/) contains the code used to preprocess the METABRIC data, run feature selection and survival prediction, and generate figures and tables displaying the results.
 
 Each folder has its own README.md file. 
 
