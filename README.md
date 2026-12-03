@@ -2,7 +2,7 @@
 
 ## Overview
 
-SurvDeepFIT is an R package for fitting stable deep survival models and performing statistically grounded feature-level inference. It accompanies the paper *Deep survival learning with feature-level inference for robust prognostic biomarker discovery*.
+SurvDeepFIT is an R package for fitting stable deep survival models and performing statistically grounded feature-level inference. It accompanies the paper *Deep Survival Learning with Feature-Level Inference for Robust Prognostic Biomarker Discovery*.
 
 ![Overview of the SurvDeepFIT framework.](paper/SurvDeepFIT_framework.png)
 
@@ -10,15 +10,15 @@ SurvDeepFIT is an R package for fitting stable deep survival models and performi
 
 ## Reproducibility
 
-Code used to reproduce the paper's results is available in the `paper/` subfolder. 
+Code used to reproduce the paper's results is available in the `paper/` subfolder.
 
-`paper/scripts/numerical_experiments` contains the code used to run the numerical experiments; file name extensions denote the simulation scenario and training sample sizes.
+[paper/scripts/numerical_experiments](paper/scripts/numerical_experiments/README.md) contains the code used to run the numerical experiments and generate figures and tables displaying the results.
 
-`paper/scripts/real_applications` contains the code used to preprocess SEER and METABRIC data, run feature selection and survival prediction, and generate figures and tables displaying the results.
+[paper/scripts/real_application](paper/scripts/real_application/README.md) contains the code used to preprocess the METABRIC data, run feature selection and survival prediction, and generate figures and tables displaying the results.
 
-The numerical experiments used 1,000 repetitions for each method, and the real applications used 100 repetitions for each method. Each simulation or application script processes one repetition per invocation, with the first command line argument determining the repetition-specific random seed and output folder. We recommend running multiple repetitions in parallel through job arrays on a high performance computing cluster. Corresponding feature selection and prediction scripts should use the same repetition ID. 
+Each folder has its own README.md file. 
 
-The data used in the real applications are not provided in this repository but can be accessed by following the instructions in the paper's `Data availability` statement.
+The data used in the METABRIC application is not stored in this repository but can be accessed by following the instructions in the paper's `Data availability` statement.
 
 ## R Package Installation
 
@@ -179,27 +179,6 @@ PermSurvDeepFIT = permfit_survival(train = Train_Scov,n_perm =100,method = "ense
             k_fold = 5,
             n.ensemble = 100, esCtrl = esCtrl) %>% try()
 View(PermSurvDeepFIT@importance)
-```
-
-## PermFIT for XGBoost
-
-``` r
-PermXGboost = permfit_survival(train = Train_Scov,n_perm =100,method = "Xgboost",
-                                   k_fold = 5,nrounds = 50) %>% try()
-```
-
-## PermFIT for RSF
-
-``` r
-PermRSF = permfit_survival(train = Train_Scov,n_perm =100,method = "random_forest",
-                 k_fold = 5,ntrees = 500) %>% try()
-```
-
-## PermFIT for Cox
-
-``` r
-Perm_cox_Scov = permfit_survival(train = Train_Scov,n_perm =100,method = "survival_cox",
-                k_fold = 5) %>% try()
 ```
 
 ## Fit SurvDeepFIT Model and Predict Relative Risk Using This Model
